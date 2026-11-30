@@ -1,8 +1,8 @@
 # YTM Desktop
 
-A small Windows app for YouTube Music, built with [Tauri](https://tauri.app). It opens the official
-music.youtube.com player in its own window, using the WebView2 engine that ships with Windows, so
-the installer stays around 5 MB.
+A small desktop app for YouTube Music (Windows, macOS and Linux), built with [Tauri](https://tauri.app). It opens the official
+music.youtube.com player in its own window, using the system's own web engine (WebView2 on
+Windows, WebKit on macOS and Linux), so the installers stay small.
 
 ## Features (v0.1)
 
@@ -18,13 +18,21 @@ No ad blocking. Use YouTube Music Premium for an ad-free experience.
 
 ## Getting the installer
 
-Every push to `main` runs the **Build Windows installer** workflow on GitHub Actions. Open the
-latest run under the Actions tab and download `ytm-desktop-installer`. Tagging a commit `v*`
-(for example `v0.1.0`) also attaches the installer to a GitHub release.
+Every push to `main` runs the **Build installers** workflow on GitHub Actions. Open the latest
+run under the Actions tab and download the one for your system:
+
+- `ytm-desktop-windows`: `.exe` installer.
+- `ytm-desktop-macos`: `.dmg` (Apple Silicon and Intel). The app is unsigned, so macOS may say it
+  is damaged. Run `xattr -cr "/Applications/YTM Desktop.app"` once after copying it in.
+- `ytm-desktop-linux`: `.deb` for Debian/Ubuntu, or the `.AppImage` for anything else
+  (`chmod +x` it first). The tray icon needs AppIndicator support in your desktop.
+
+Tagging a commit `v*` (for example `v0.1.0`) also attaches all installers to a GitHub release.
 
 ## Building locally
 
-Needs Node 22+, Rust (stable) and the Visual Studio C++ build tools.
+Needs Node 22+ and Rust (stable), plus the Visual Studio C++ build tools on Windows, Xcode
+command line tools on macOS, or the WebKitGTK and AppIndicator dev packages on Linux.
 
 ```
 npm install
