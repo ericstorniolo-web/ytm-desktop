@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mini player</title>
+<style>
+  :root { color-scheme: dark; --bg:#121212; --fg:#fff; --dim:#aaa; --accent:#ff0033; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--bg); color: var(--fg);
+    font: 13px "Segoe UI", system-ui, sans-serif; overflow: hidden; user-select: none; }
+  .wrap { display: flex; align-items: center; gap: 10px; height: 92px; padding: 10px; }
+  img { width: 72px; height: 72px; border-radius: 4px; object-fit: cover; background: #282828; flex: none; }
+  .info { flex: 1; min-width: 0; }
+  .title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .artist { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .controls { display: flex; gap: 4px; margin-top: 8px; }
+  button { background: none; border: 0; color: var(--fg); width: 30px; height: 30px; border-radius: 50%;
+    cursor: pointer; display: grid; place-items: center; }
+  button:hover { background: #2a2a2a; }
+  button svg { width: 18px; height: 18px; fill: currentColor; }
+  #pp svg { width: 22px; height: 22px; }
+  .side { display: flex; flex-direction: column; gap: 2px; align-self: flex-start; }
+  .side button { width: 22px; height: 22px; color: var(--dim); }
+  .side button svg { width: 14px; height: 14px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; background: #333; }
+  .bar div { height: 100%; width: 0; background: var(--accent); transition: width 1s linear; }
+</style>
+</head>
+<body>
+<div class="wrap" data-tauri-drag-region>
+  <img id="art" alt="" data-tauri-drag-region>
+  <div class="info" data-tauri-drag-region>
+    <div class="title" id="title" data-tauri-drag-region>Nothing playing</div>
+    <div class="artist" id="artist" data-tauri-drag-region>Open YouTube Music to start</div>
+    <div class="controls">
+      <button id="prev" title="Previous"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+      <button id="pp" title="Play / Pause"><svg viewBox="0 0 24 24"><path id="ppicon" d="M8 5v14l11-7z"/></svg></button>
+      <button id="next" title="Next"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+    </div>
+  </div>
+  <div class="side">
+    <button id="close" title="Hide mini player"><svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+    <button id="expand" title="Open full window"><svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2zM14 3v2h3.6l-9.8 9.8 1.4 1.4L19 6.4V10h2V3z"/></svg></button>
+  </div>
+</div>
+<div class="bar"><div id="progress"></div></div>
+<script>
+  const { invoke } = window.__TAURI__.core;
+  const { listen } = window.__TAURI__.event;
+  const PLAY = "M8 5v14l11-7z", PAUSE = "M6 19h4V5H6v14zm8-14v14h4V5h-4z";
+  const $ = (id) => document.getElementById(id);
+
+  function render(s) {
+    if (!s || !s.title) return;
+    $("title").textContent = s.title;
+    $("artist").textContent = s.album ? `${s.artist} · ${s.album}` : s.artist;
+    if (s.art && $("art").src !== s.art) $("art").src = s.art;
+    $("ppicon").setAttribute("d", s.playing ? PAUSE : PLAY);
+    $("progress").style.width = s.duration ? (100 * s.position / s.duration) + "%" : "0";
+  }
+
+  $("prev").onclick = () => invoke("control", { action: "previous" });
+  $("pp").onclick = () => invoke("control", { action: "playpause" });
+  $("next").onclick = () => invoke("control", { action: "next" });
+  $("close").onclick = () => invoke("hide_mini");
+  $("expand").onclick = () => invoke("show_main");
+
+  listen("now-playing", (e) => render(e.payload));
+  invoke("get_now_playing").then(render);
+</script>
+</body>
+</html>

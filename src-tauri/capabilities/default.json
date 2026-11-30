@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Mini player window (local page).",
+  "windows": ["mini"],
+  "permissions": [
+    "core:default",
+    "core:window:allow-start-dragging",
+    "allow-get-now-playing",
+    "allow-control",
+    "allow-show-main",
+    "allow-hide-mini"
+  ]
+}
