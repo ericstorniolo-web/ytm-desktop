@@ -36,7 +36,7 @@ Download the latest version from the repository's **Releases** page. Builds of e
 
 ## Building locally
 
-Needs Node 22+ and Rust (stable), plus the Visual Studio C++ build tools on Windows, Xcode
+Needs Node 24+ and Rust (stable), plus the Visual Studio C++ build tools on Windows, Xcode
 command line tools on macOS, or the WebKitGTK and AppIndicator dev packages on Linux.
 
 ```
