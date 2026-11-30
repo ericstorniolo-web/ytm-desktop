@@ -4,30 +4,35 @@ A small desktop app for YouTube Music (Windows, macOS and Linux), built with [Ta
 music.youtube.com player in its own window, using the system's own web engine (WebView2 on
 Windows, WebKit on macOS and Linux), so the installers stay small.
 
-## Features (v0.1)
+## Features
 
 - Own window that remembers its size and position, and keeps you signed in.
 - Closing the window hides it to the tray. Music keeps playing. Quit from the tray menu.
 - Tray menu: show, mini player, play/pause, next, previous, quit. Left-click the tray icon to open.
 - Mini player: small always-on-top window with cover art, track, artist, progress and controls.
   Drag it anywhere.
-- Keyboard media keys and the Windows media overlay come from WebView2's built-in media support.
+- Media keys and the system's now-playing controls, through the web engine's media support.
 - Opening the app a second time brings the existing window forward.
 
 No ad blocking. Use YouTube Music Premium for an ad-free experience.
 
 ## Getting the installer
 
-Every push to `main` runs the **Build installers** workflow on GitHub Actions. Open the latest
-run under the Actions tab and download the one for your system:
+Download the latest version from the repository's **Releases** page. Builds of every push to
+`main` are also under the Actions tab (**Build installers** workflow). Pick the one for your system:
 
-- `ytm-desktop-windows`: `.exe` installer.
-- `ytm-desktop-macos`: `.dmg` (Apple Silicon and Intel). The app is unsigned, so macOS may say it
+- Windows: the `.exe` installer. SmartScreen may warn because it is unsigned: More info, Run anyway.
+- macOS: the `.dmg` (Apple Silicon and Intel). The app is unsigned, so macOS may say it
   is damaged. Run `xattr -cr "/Applications/YTM Desktop.app"` once after copying it in.
-- `ytm-desktop-linux`: `.deb` for Debian/Ubuntu, or the `.AppImage` for anything else
+- Linux: the `.deb` for Debian/Ubuntu, or the `.AppImage` for anything else
   (`chmod +x` it first). The tray icon needs AppIndicator support in your desktop.
 
-Tagging a commit `v*` (for example `v0.1.0`) also attaches all installers to a GitHub release.
+## Making a release
+
+1. Update the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`,
+   and add a section to `CHANGELOG.md`.
+2. Tag the commit on `main` and push the tag, for example `git tag v1.0.0 && git push origin v1.0.0`.
+3. The workflow builds all three platforms and publishes a GitHub release with every installer.
 
 ## Building locally
 
@@ -37,7 +42,7 @@ command line tools on macOS, or the WebKitGTK and AppIndicator dev packages on L
 ```
 npm install
 npm run dev     # run with hot reload
-npm run build   # make the installer in src-tauri/target/release/bundle/nsis
+npm run build   # make installers in src-tauri/target/release/bundle/
 ```
 
 ## Layout
@@ -46,3 +51,4 @@ npm run build   # make the installer in src-tauri/target/release/bundle/nsis
 - `src-tauri/src/inject.js`: runs in the YouTube Music page; reports the current track and clicks
   the page's own player buttons.
 - `src/mini.html`: the mini player.
+- `src-tauri/icons/app-icon-source.png`: source for the icon set (`npx tauri icon <file>`).

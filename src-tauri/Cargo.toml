@@ -1,12 +1,12 @@
 [package]
 name = "ytm-desktop"
-version = "0.1.0"
+version = "1.0.0"
 description = "Lightweight YouTube Music desktop app"
 edition = "2021"
 
 [lib]
 name = "ytm_desktop_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
+crate-type = ["rlib"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
