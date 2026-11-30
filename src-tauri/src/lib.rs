@@ -9,8 +9,14 @@ use tauri::{
 
 const YTM_URL: &str = "https://music.youtube.com";
 const INJECT_JS: &str = include_str!("inject.js");
-// A normal Edge user agent, so Google sign-in treats the app like a browser.
+// A normal browser user agent that matches the engine underneath, so Google
+// sign-in and YouTube Music treat the app like a regular browser.
+#[cfg(target_os = "windows")]
 const USER_AGENT: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0";
+#[cfg(target_os = "macos")]
+const USER_AGENT: &str = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15";
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
+const USER_AGENT: &str = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15";
 
 #[derive(Default)]
 struct NowPlaying(Mutex<Value>);
@@ -171,6 +177,13 @@ pub fn run() {
                 let _ = window.hide();
             }
         })
-        .run(tauri::generate_context!())
-        .expect("error while running YTM Desktop");
+        .build(tauri::generate_context!())
+        .expect("error while building YTM Desktop")
+        .run(|_app, _event| {
+            // macOS: clicking the Dock icon brings the hidden window back.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { .. } = _event {
+                show_main_window(_app);
+            }
+        });
 }
