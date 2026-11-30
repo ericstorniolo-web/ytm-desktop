@@ -31,8 +31,13 @@ Download the latest version from the repository's **Releases** page. Builds of e
 
 1. Update the version in `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`,
    and add a section to `CHANGELOG.md`.
-2. Tag the commit on `main` and push the tag, for example `git tag v1.0.0 && git push origin v1.0.0`.
-3. The workflow builds all three platforms and publishes a GitHub release with every installer.
+2. On GitHub, go to Releases, then Draft a new release. Pick or create a tag (for example
+   `v1.0.0`), write the notes, and publish.
+3. The workflow builds all three platforms and attaches every installer to that release in about
+   15 minutes.
+
+To attach installers to a release that already exists, open Actions, pick **Build installers**,
+click Run workflow, and enter the release's tag.
 
 ## Building locally
 
