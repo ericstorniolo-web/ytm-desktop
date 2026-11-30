@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "YTM Desktop",
-  "version": "0.1.0",
-  "identifier": "dev.ytmdesktop.app",
+  "version": "1.0.0",
+  "identifier": "dev.ytmdesktop.player",
   "build": {
     "frontendDist": "../src"
   },
@@ -19,8 +19,7 @@
         "decorations": false,
         "alwaysOnTop": true,
         "skipTaskbar": true,
-        "visible": false,
-        "transparent": false
+        "visible": false
       }
     ],
     "security": {
@@ -56,6 +55,8 @@
     "macOS": {
       "minimumSystemVersion": "10.15"
     },
-    "category": "Music"
+    "category": "Music",
+    "shortDescription": "Lightweight YouTube Music desktop app",
+    "longDescription": "A small desktop app that plays YouTube Music in its own window, with a tray icon, mini player and media keys."
   }
 }
